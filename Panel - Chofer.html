@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel del Chofer</title>
+
+<style>
+:root{
+  --azul:#2f5fa7;
+  --azul2:#4f7fc4;
+  --verde:#4caf50;
+  --rojo:#e53935;
+  --gris:#eef2f6;
+  --card:#fff;
+  --texto:#1f2d3d;
+  --texto2:#5f6f81;
+}
+
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--gris)}
+
+header{
+  background:linear-gradient(180deg,var(--azul),var(--azul2));
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+}
+
+.contenedor{
+  padding:14px;
+  max-width:430px;
+  margin:auto;
+}
+
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 3px 6px rgba(0,0,0,.1);
+  margin-bottom:14px;
+}
+
+.titulo{
+  font-size:15px;
+  font-weight:bold;
+  color:var(--texto);
+  margin-bottom:8px;
+}
+
+.dato{
+  font-size:14px;
+  color:var(--texto2);
+  margin-bottom:4px;
+}
+
+.estado{
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  background:#e8f5e9;
+  color:var(--verde);
+}
+
+.btn{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:bold;
+  color:#fff;
+  text-align:center;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.btn.verde{background:var(--verde)}
+.btn.azul{background:var(--azul)}
+.btn.rojo{background:var(--rojo)}
+
+.item{
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+}
+.item:last-child{border-bottom:none}
+.pendiente{color:#f57c00;font-weight:bold}
+.confirmado{color:var(--verde);font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span>🚐 Panel del Chofer</span>
+  <span class="estado">🟢 En ruta</span>
+</header>
+
+<div class="contenedor">
+
+  <!-- ================= RUTA ACTIVA (PRIMERO) ================= -->
+  <div class="card">
+    <div class="titulo">Ruta activa</div>
+    <div class="dato">Valle – San Pedro</div>
+    <div class="dato">Combi 12</div>
+
+    <div style="margin-top:10px">
+      <div class="dato">Progreso del viaje</div>
+      <div style="background:#dde3ec;border-radius:10px;overflow:hidden;height:10px">
+        <div style="width:45%;height:100%;background:var(--azul)"></div>
+      </div>
+      <div class="dato" style="font-size:12px;margin-top:4px">
+        3 de 7 paradas
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PARADAS (SEGUNDO) ================= -->
+  <div class="card">
+    <div class="titulo">Paradas</div>
+    <div class="dato">✔ San Juan (pasada)</div>
+    <div class="dato">➡ Pueblo San Miguel (actual) — ⏱ 8 min</div>
+    <div class="dato">○ El Pinar (final)</div>
+
+    <div class="btn azul">Marcar llegada a parada</div>
+  </div>
+
+  <!-- ================= ESTADO DEL VIAJE ================= -->
+  <div class="card" id="estadoUnidad"></div>
+
+  <!-- ================= CUPOS APARTADOS ================= -->
+  <div class="card">
+    <div class="titulo">📋 Cupos apartados</div>
+    <div id="listaApartados"></div>
+  </div>
+
+  <!-- ================= ACCIONES ================= -->
+  <div class="card">
+    <div class="titulo">Acciones</div>
+    <div class="dato">👥 Pasajeros: <strong>9 / 15</strong></div>
+
+    <div class="btn verde">Iniciar viaje</div>
+    <div class="btn azul">Escanear QR</div>
+    <div class="btn rojo">Finalizar viaje</div>
+  </div>
+
+</div>
+
+<script>
+const viaje={
+ ruta:'San Pedro → Ciudad Central',
+ salida:'08:30',
+ capacidad:15,
+ ocupados:6,
+ apartados:[
+  {nombre:'Juan Pérez',lugares:3,estado:'pendiente'},
+  {nombre:'María López',lugares:2,estado:'pendiente'},
+  {nombre:'Venta directa',lugares:1,estado:'confirmado'}
+ ]
+};
+
+function render(){
+ document.getElementById('estadoUnidad').innerHTML=
+ `<strong>${viaje.ruta}</strong><br>
+ ⏰ ${viaje.salida}<br>
+ 👥 ${viaje.ocupados}/${viaje.capacidad} ocupados<br>
+ 🪑 ${viaje.capacidad-viaje.ocupados} disponibles`;
+
+ const lista=document.getElementById('listaApartados');
+ lista.innerHTML='';
+ viaje.apartados.forEach(a=>{
+  const div=document.createElement('div');
+  div.className='item';
+  div.innerHTML=
+   `👤 ${a.nombre} — ${a.lugares} lugar(es)<br>
+    <span class="${a.estado}">${a.estado.toUpperCase()}</span>`;
+  lista.appendChild(div);
+ });
+}
+render();
+</script>
+
+</body>
+</html>
